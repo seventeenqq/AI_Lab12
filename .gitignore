@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build (PyInstaller)
+build/
+dist/
+*.spec
+
+# PyInstaller temp files
+*.toc
+*.pkg
+*.pyz
+base_library.zip
+
+# Executables
+*.exe
+
+# OS
+.DS_Store
+Thumbs.db

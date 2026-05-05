@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Распознавание 0, 4 и +</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Загрузка изображения">
+        <div class="topbar">
+          <div>
+            <h1>Распознавание 0 / 4 / +</h1>
+            <p id="status">Загрузка модели...</p>
+          </div>
+          <label class="file-button" for="file-input">
+            <span class="file-button__mark">+</span>
+            <span>Выбрать фото</span>
+          </label>
+          <input id="file-input" type="file" accept="image/*">
+        </div>
+
+        <div id="drop-zone" class="drop-zone" tabindex="0">
+          <div class="preview-frame">
+            <img id="preview" alt="Предпросмотр выбранного фото">
+            <div id="empty-preview" class="empty-preview">Перетащите фото сюда или выберите файл</div>
+          </div>
+          <div class="model-view">
+            <span>Модель видит</span>
+            <canvas id="processed-canvas" width="32" height="32" aria-label="Изображение после обработки"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <aside class="result-panel" aria-label="Результат распознавания">
+        <div class="result-label">Ответ модели</div>
+        <div id="digit" class="digit">-</div>
+        <div id="confidence" class="confidence">Выберите изображение</div>
+
+        <div id="probabilities" class="probabilities"></div>
+      </aside>
+    </main>
+
+    <script src="vendor/tf.min.js"></script>
+    <script src="vendor/teachablemachine-image.min.js"></script>
+    <script src="app.js?v=202604291856"></script>
+  </body>
+</html>

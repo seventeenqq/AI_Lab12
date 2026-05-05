@@ -1,0 +1,268 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-strong: #eef2f6;
+  --text: #1e2633;
+  --muted: #687386;
+  --line: #d9dee8;
+  --blue: #315bdc;
+  --green: #0f766e;
+  --shadow: 0 18px 50px rgba(20, 28, 42, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+.app-shell {
+  width: min(1180px, calc(100vw - 32px));
+  min-height: calc(100vh - 32px);
+  margin: 16px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+}
+
+.workspace,
+.result-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.workspace {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 760;
+  letter-spacing: 0;
+}
+
+#status {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#file-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.file-button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  color: #ffffff;
+  background: var(--blue);
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.file-button__mark {
+  display: grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.drop-zone {
+  flex: 1;
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: 18px;
+  padding: 20px;
+  outline: none;
+}
+
+.drop-zone.is-dragging .preview-frame {
+  border-color: var(--green);
+  background: #f2fbf9;
+}
+
+.preview-frame {
+  position: relative;
+  min-height: 480px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--surface-strong);
+  border: 2px dashed #c5cddd;
+  border-radius: 8px;
+}
+
+#preview {
+  display: none;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.empty-preview {
+  width: min(360px, 90%);
+  color: var(--muted);
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.model-view {
+  align-self: start;
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#processed-canvas {
+  width: 144px;
+  height: 144px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  image-rendering: pixelated;
+}
+
+.result-panel {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.result-label {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.digit {
+  margin-top: 12px;
+  font-size: clamp(92px, 18vw, 160px);
+  line-height: 0.9;
+  font-weight: 820;
+  color: var(--text);
+}
+
+.confidence {
+  min-height: 28px;
+  margin-top: 16px;
+  color: var(--green);
+  font-size: 20px;
+  font-weight: 720;
+}
+
+.probabilities {
+  display: grid;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.probability-row {
+  display: grid;
+  gap: 8px;
+}
+
+.probability-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.bar {
+  height: 12px;
+  overflow: hidden;
+  background: #e8edf4;
+  border-radius: 999px;
+}
+
+.bar span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--bar-color, var(--blue));
+  border-radius: inherit;
+  transition: width 160ms ease;
+}
+
+@media (max-width: 880px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .drop-zone {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .preview-frame {
+    min-height: 360px;
+  }
+
+  .result-panel {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: calc(100vw - 20px);
+    margin: 10px auto;
+    gap: 10px;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .file-button {
+    justify-content: center;
+  }
+
+  .preview-frame {
+    min-height: 280px;
+  }
+}
